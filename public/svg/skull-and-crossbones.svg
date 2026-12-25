@@ -1,0 +1,5 @@
+<svg id="symbol" xmlns="http://www.w3.org/2000/svg" viewBox="-100 -104 200 204" fill="none" stroke="currentColor">
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 -98C-46 -98 -66 -68 -62 -34C-60 -18 -52 -10 -40 -4V16C-40 22 -36 24 -30 24H30C36 24 40 22 40 16V-4C52 -10 60 -18 62 -34C66 -68 46 -98 0 -98ZM-26 -48A15 15 0 1 1 -26 -18A15 15 0 1 1 -26 -48ZM26 -48A15 15 0 1 1 26 -18A15 15 0 1 1 26 -48ZM0 -16L8 -1H-8ZM-17 7H-13V24H-17ZM-2 7H2V24H-2ZM13 7H17V24H13Z"/>
+<g stroke-width="15" stroke-linecap="round"><path d="M-72 42L72 82M72 42L-72 82"/></g>
+<g fill="currentColor" stroke="none"><circle cx="-78" cy="34" r="10"/><circle cx="-82" cy="48" r="10"/><circle cx="78" cy="34" r="10"/><circle cx="82" cy="48" r="10"/><circle cx="78" cy="90" r="10"/><circle cx="82" cy="76" r="10"/><circle cx="-78" cy="90" r="10"/><circle cx="-82" cy="76" r="10"/></g>
+</svg>

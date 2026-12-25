@@ -1,0 +1,37 @@
+---
+name: "Sigil of Klepoth"
+aliases: ["Klepoth", "Clepoth"]
+category: verum
+order: 6
+tradition: "Solomonic ritual magic"
+era: "17th to 18th-century manuscripts and print"
+tags: ["sigil", "spirit", "illusion"]
+meaning: "Klepoth, a spirit who makes people see all sorts of dances and illusions."
+summary: "Sigil of Klepoth, a spirit of the Grimorium Verum who makes people see all sorts of dances and illusions."
+relations:
+  - type: associated-with
+    target: circle-of-lucifer
+    note: "The book lists the spirit in the same list of characters."
+sources:
+  - title: "Grimorium Verum, Wikipedia"
+    url: https://en.wikipedia.org/wiki/Grimorium_Verum
+  - title: "Les véritables clavicules de Salomon, 19th-century French printing (University of California copy, Internet Archive)"
+    url: https://archive.org/details/les-veritables-clavicules-de-salomon
+svg:
+  author: "Les véritables clavicules de Salomon, 19th-century French printing"
+  origin: "https://archive.org/details/les-veritables-clavicules-de-salomon"
+  license: Public domain
+  changes: "Cut from a scan and turned into a vector drawing; color follows the page."
+---
+
+## Appearance
+
+A tangle of loops drawn almost as one line, with a small circle in the middle.
+
+## Documented history
+
+Klepoth is one of eighteen spirits placed under Duke Syrach in the *Grimorium Verum*. The text says this spirit makes people see all sorts of dances and illusions. It gives a task and a character, and no description of the spirit's form.
+
+The book claims to have been printed at Memphis in 1517. That date is false: it belongs to the middle of the 18th century. The spirits and their characters also appear in related Latin manuscripts of the 17th and 18th centuries, known as *De Secretis*.
+
+This drawing comes from *Les véritables clavicules de Salomon*, a French printing of the same material that also claims to come from Memphis. The spirit is number 3 there, under the name Klepoth, on plate 5. The French text speaks only of dances.

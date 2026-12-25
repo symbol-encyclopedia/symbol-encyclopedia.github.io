@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const symbols = (await getCollection('symbols')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title="Sources and credits" description="Sources for every article and the author and license of every drawing.">
+  <div class="intro">
+    <h1>Sources and credits</h1>
+    <p>Articles are written for this site from the sources listed. Drawings are in the public domain, or under a license that allows reuse.</p>
+  </div>
+  <div class="credits">
+    {symbols.map(({ id, data: d }) => (
+      <section>
+        <h2><a href={`/symbols/${id}/`}>{d.name}</a></h2>
+        <ul class="sources">{d.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+        <p class="note">
+          Drawing: {d.svg.origin.startsWith('http') ? <a href={d.svg.origin}>{d.svg.author}</a> : d.svg.author}.{' '}
+          {d.svg.licenseUrl ? <a href={d.svg.licenseUrl}>{d.svg.license}</a> : d.svg.license}. {d.svg.changes}
+        </p>
+      </section>
+    ))}
+  </div>
+</Base>

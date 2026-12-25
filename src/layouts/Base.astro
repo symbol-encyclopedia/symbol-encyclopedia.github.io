@@ -1,0 +1,48 @@
+---
+import '@fontsource/im-fell-english/400.css';
+import '@fontsource/im-fell-english/400-italic.css';
+import '@fontsource-variable/alegreya/wght.css';
+import '@fontsource-variable/alegreya/wght-italic.css';
+import '../styles/site.css';
+const { title, description } = Astro.props;
+const nav = [['/search/', 'Search'], ['/sources/', 'Sources']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | Symbol Encyclopedia` : 'Symbol Encyclopedia'}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <a class="site-name" href="/">Symbol Encyclopedia</a>
+      <nav aria-label="Main">
+        {nav.map(([href, text]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{text}</a>)}
+        <button type="button" id="theme">Change theme</button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-foot">
+      <p>Every symbol lists its sources and the license of its drawing. <a href="/sources/">See them all</a>.</p>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const button = document.getElementById('theme')!;
+      const current = () => root.dataset.theme ?? 'dark';
+      const label = () => (button.textContent = current() === 'dark' ? 'Light theme' : 'Dark theme');
+      label();
+      button.addEventListener('click', () => {
+        root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        label();
+      });
+    </script>
+  </body>
+</html>

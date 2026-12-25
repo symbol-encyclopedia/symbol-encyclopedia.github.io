@@ -1,0 +1,4 @@
+<svg id="symbol" xmlns="http://www.w3.org/2000/svg" viewBox="-108 -108 216 210" fill="none" stroke="currentColor">
+<g stroke-width="4"><circle cx="0" cy="-80" r="21"/><circle cx="76.08" cy="-24.72" r="21"/><circle cx="47.02" cy="64.72" r="21"/><circle cx="-47.02" cy="64.72" r="21"/><circle cx="-76.08" cy="-24.72" r="21"/><path d="M7.42 -57.17L39.6 41.89M56.66 -10.61L-27.6 50.61M27.6 50.61L-56.66 -10.61M-39.6 41.89L-7.42 -57.17M-52.08 -24.72L52.08 -24.72M23.39 -76.5A80 80 0 0 1 65.53 -45.89M79.99 -1.4A80 80 0 0 1 63.89 48.15M26.05 75.64A80 80 0 0 1 -26.05 75.64M-63.89 48.15A80 80 0 0 1 -79.99 -1.4M-65.53 -45.89A80 80 0 0 1 -23.39 -76.5"/></g>
+<g fill="currentColor" stroke="none" font-family="serif" font-size="24" text-anchor="middle"><text x="0" y="-71.5">木</text><text x="76.08" y="-16.22">火</text><text x="47.02" y="73.22">土</text><text x="-47.02" y="73.22">金</text><text x="-76.08" y="-16.22">水</text></g>
+</svg>

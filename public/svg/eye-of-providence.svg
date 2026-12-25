@@ -1,0 +1,6 @@
+<svg id="symbol" xmlns="http://www.w3.org/2000/svg" viewBox="-138 -138 276 276" fill="none" stroke="currentColor">
+<path stroke-width="6" stroke-linejoin="round" d="M0 -90L77.94 45L-77.94 45Z"/>
+<path stroke-width="4" stroke-linecap="round" d="M0 -104L0 -134M20.09 -74.99L30.54 -113.98M32.98 -57.12L67 -116.05M42.84 -42.84L83.44 -83.44M51.1 -29.5L116.05 -67M58.52 -15.68L113.98 -30.54M65.96 0L134 0M74.99 20.09L113.98 30.54M90.07 52L116.05 67M54.9 54.9L83.44 83.44M32.98 57.12L67 116.05M15.68 58.52L30.54 113.98M0 59L0 134M-15.68 58.52L-30.54 113.98M-32.98 57.12L-67 116.05M-54.9 54.9L-83.44 83.44M-90.07 52L-116.05 67M-74.99 20.09L-113.98 30.54M-65.96 0L-134 0M-58.52 -15.68L-113.98 -30.54M-51.1 -29.5L-116.05 -67M-42.84 -42.84L-83.44 -83.44M-32.98 -57.12L-67 -116.05M-20.09 -74.99L-30.54 -113.98"/>
+<path stroke-width="5" stroke-linejoin="round" d="M-36 12Q0 -22 36 12Q0 42 -36 12ZM-34 -2Q0 -34 34 -2"/>
+<circle cy="11" r="13" stroke-width="4"/><circle cy="11" r="5" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SymbolGrid from '../../components/SymbolGrid.astro';
+import { bySequence, categories } from '../../lib/categories.mjs';
+export async function getStaticPaths() {
+  const all = (await getCollection('symbols')).sort(bySequence);
+  return Object.keys(categories)
+    .map((category) => ({ params: { category }, props: { symbols: all.filter((s) => s.data.category === category) } }))
+    .filter((p) => p.props.symbols.length);
+}
+const { symbols } = Astro.props;
+const c = categories[Astro.params.category];
+---
+<Base title={c.name} description={c.blurb}>
+  <div class="intro">
+    <h1>{c.name}</h1>
+    <p>{c.blurb}</p>
+  </div>
+  <SymbolGrid symbols={symbols} />
+</Base>

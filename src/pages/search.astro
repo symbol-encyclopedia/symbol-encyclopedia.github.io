@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search every symbol by name, tradition or meaning.">
+  <div class="intro">
+    <h1>Search</h1>
+    <form id="search" role="search">
+      <label for="q">Name, tradition or meaning</label>
+      <input id="q" name="q" type="search" autocomplete="off" />
+    </form>
+  </div>
+  <p id="status" role="status"></p>
+  <ul id="results" class="results"></ul>
+  <noscript><p>Search needs JavaScript. You can still <a href="/">browse every symbol</a>.</p></noscript>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector('#status')!;
+  const list = document.querySelector('#results')!;
+  // Built by Pagefind after the site, so it cannot be bundled.
+  const index = '/pagefind/pagefind.js';
+  const load = import(/* @vite-ignore */ index);
+  load.catch(() => (status.textContent = 'The search index is missing. Run "npm run build", then reload this page.'));
+  let latest = 0;
+  const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  async function run() {
+    const mine = ++latest;
+    const q = input.value.trim();
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    if (!q) { list.replaceChildren(); status.textContent = ''; return; }
+    const pagefind = await load;
+    const { results } = await pagefind.search(q);
+    const found = await Promise.all(results.slice(0, 100).map((r: any) => r.data()));
+    if (mine !== latest) return;
+    // Pagefind falls back to loose matches; keep pages that really contain each word (or its stem).
+    const stems = plain(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => w.slice(0, Math.max(4, w.length - 3)));
+    const pages = found.filter((p: any) => {
+      const text = plain(`${p.meta.title} ${p.content}`);
+      return stems.every((s) => text.includes(s));
+    });
+    const count = pages.length === 100 ? 'More than 100' : pages.length;
+    status.textContent = pages.length ? `${count} ${pages.length === 1 ? 'symbol' : 'symbols'}` : `Nothing found for “${q}”. Try a shorter or more general word.`;
+    list.replaceChildren(...pages.map((p: any) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = p.url;
+      a.textContent = p.meta.title;
+      const text = document.createElement('p');
+      text.innerHTML = p.excerpt; // our own indexed pages, escaped by Pagefind
+      li.append(a, text);
+      return li;
+    }));
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', run);
+  document.querySelector('#search')!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  if (input.value) run();
+  input.focus();
+</script>

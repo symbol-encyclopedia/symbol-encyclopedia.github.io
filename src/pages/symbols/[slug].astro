@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import { categories } from '../../lib/categories.mjs';
+import { artwork } from '../../lib/artwork.mjs';
+import { linksFor } from '../../lib/relations.mjs';
+export async function getStaticPaths() {
+  const all = await getCollection('symbols');
+  const graph = all.map((s) => ({ slug: s.id, relations: s.data.relations }));
+  const names = Object.fromEntries(all.map((s) => [s.id, s.data.name]));
+  return all.map((symbol) => ({ params: { slug: symbol.id }, props: { symbol, names, links: linksFor(symbol.id, graph) } }));
+}
+const { symbol, names, links } = Astro.props;
+const d = symbol.data;
+const { Content } = await render(symbol);
+const art = artwork(symbol.id, d.svg);
+const isUrl = d.svg.origin.startsWith('http');
+---
+<Base title={d.name} description={d.summary}>
+  <article class="entry" data-pagefind-body>
+    <figure class="plate">
+      <Glyph slug={symbol.id} label={`Picture: ${d.name}`} />
+      <figcaption data-pagefind-ignore>
+        {isUrl ? <a href={d.svg.origin}>Drawing</a> : 'Drawing'} by {d.svg.author}.{' '}
+        {d.svg.licenseUrl ? <a href={d.svg.licenseUrl}>{d.svg.license}</a> : d.svg.license}.{' '}
+        {art.local || art.color ? d.svg.changes : 'Loaded from Wikimedia Commons and shown in one color.'}{' '}
+        <a href={art.url} download>{art.color ? 'Open picture' : 'Download SVG'}</a>
+      </figcaption>
+    </figure>
+    <div class="text">
+      <p class="crumb"><a href={`/categories/${d.category}/`}>{categories[d.category].name}</a></p>
+      <h1>{d.name}</h1>
+      <p class="summary">{d.summary}</p>
+      <div class="meaning"><h2>Meaning</h2><p>{d.meaning}</p></div>
+      <dl class="facts">
+        {d.aliases.length > 0 && <div><dt>Also called</dt><dd>{d.aliases.join(', ')}</dd></div>}
+        <div><dt>Tradition</dt><dd>{d.tradition}</dd></div>
+        <div><dt>Date</dt><dd>{d.era}</dd></div>
+        {d.details.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}
+      </dl>
+      {d.caution && <aside class="caution"><h2>Use by hate groups</h2><p>{d.caution}</p></aside>}
+      <div class="body"><Content /></div>
+      {links.length > 0 && (
+        <section class="links" data-pagefind-ignore>
+          <h2>Linked symbols</h2>
+          <ul>
+            {links.map((l) => (
+              <li>
+                <a href={`/symbols/${l.slug}/`}><Glyph slug={l.slug} /></a>
+                <div>
+                  <p><span class="rel">{l.label}</span> <a href={`/symbols/${l.slug}/`}>{names[l.slug]}</a></p>
+                  <p class="note">{l.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section data-pagefind-ignore>
+        <h2>Sources</h2>
+        <ul class="sources">{d.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+      </section>
+    </div>
+  </article>
+</Base>

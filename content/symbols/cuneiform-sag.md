@@ -1,0 +1,45 @@
+---
+name: "Sag (head)"
+aliases: ["𒊕", "Head"]
+category: cuneiform
+order: 23
+tradition: "Mesopotamia"
+era: "c. 3200 BCE to 1st century CE"
+tags: ["cuneiform", "sign", "head"]
+meaning: "Head. Also top, first, and person."
+summary: "Cuneiform sign for head, read “sag” in Sumerian."
+details:
+  - label: "Sumerian reading"
+    value: "SAG"
+  - label: "Akkadian words"
+    value: "reshu"
+  - label: "Unicode"
+    value: "U+12295"
+relations:
+  - type: associated-with
+    target: cuneiform-ka
+    note: "The mouth, marked on the head."
+  - type: associated-with
+    target: hebrew-resh
+    note: "A Hebrew letter whose name means head."
+sources:
+  - title: "Oracc Sign List, University of Pennsylvania"
+    url: http://oracc.museum.upenn.edu/osl/
+  - title: "G. A. Barton, The Origin and Development of Babylonian Writing, 1913 (Internet Archive)"
+    url: https://archive.org/details/TheOriginAndDevelopmentOfBabylonianWriting
+  - title: "List of cuneiform signs, Wikipedia"
+    url: https://en.wikipedia.org/wiki/List_of_cuneiform_signs
+svg:
+  author: "Symbol Encyclopedia"
+  origin: "Set in the typeface Noto Sans Cuneiform (SIL Open Font License), https://github.com/notofonts/cuneiform"
+  license: "CC0 1.0"
+  changes: "Converted to an outline."
+---
+
+## Appearance
+
+The sign in its classic wedge form of about 2100 BCE. Later scribes in Babylonia and Assyria used simpler shapes.
+
+## Documented history
+
+The sign began as the clear picture of a head. The Sumerians called themselves *sag giga*, the black-headed people.

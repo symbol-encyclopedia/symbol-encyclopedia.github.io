@@ -1,0 +1,15 @@
+---
+import { getEntry } from 'astro:content';
+import { artwork } from '../lib/artwork.mjs';
+interface Props { slug: string; label?: string }
+const { slug, label } = Astro.props;
+const { data } = (await getEntry('symbols', slug))!;
+const art = artwork(slug, data.svg);
+---
+{art.local ? (
+  <svg class="glyph" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+    <use href={`${art.url}#symbol`} width="100%" height="100%" />
+  </svg>
+) : (
+  <span class:list={['glyph', { color: art.color }]}><img class={art.color ? 'picture' : 'remote'} src={art.url} alt={label ?? ''} loading="lazy" decoding="async" onerror="this.parentElement.classList.add('missing')" /></span>
+)}

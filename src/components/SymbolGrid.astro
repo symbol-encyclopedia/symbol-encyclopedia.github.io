@@ -1,0 +1,14 @@
+---
+import Glyph from './Glyph.astro';
+const { symbols } = Astro.props;
+---
+<ul class="grid">
+  {symbols.map((s) => (
+    <li>
+      <a href={`/symbols/${s.id}/`}>
+        <Glyph slug={s.id} />
+        <span class="grid-name">{s.data.name}</span>
+      </a>
+    </li>
+  ))}
+</ul>

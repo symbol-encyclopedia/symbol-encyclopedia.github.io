@@ -1,0 +1,6 @@
+<svg id="symbol" xmlns="http://www.w3.org/2000/svg" viewBox="-190 -190 380 380" fill="none" stroke="currentColor">
+<circle r="148" stroke-width="26"/>
+<path stroke-width="12" d="M32 0L134 0M22.63 22.63L94.75 94.75M0 32L0 134M-22.63 22.63L-94.75 94.75M-32 0L-134 0M-22.63 -22.63L-94.75 -94.75M0 -32L0 -134M22.63 -22.63L94.75 -94.75"/>
+<circle r="26" stroke-width="12"/>
+<g fill="currentColor" stroke="none"><circle r="8"/><circle cx="172" cy="0" r="11"/><circle cx="121.62" cy="121.62" r="11"/><circle cx="0" cy="172" r="11"/><circle cx="-121.62" cy="121.62" r="11"/><circle cx="-172" cy="0" r="11"/><circle cx="-121.62" cy="-121.62" r="11"/><circle cx="0" cy="-172" r="11"/><circle cx="121.62" cy="-121.62" r="11"/></g>
+</svg>

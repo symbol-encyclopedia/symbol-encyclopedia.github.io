@@ -1,0 +1,4 @@
+<svg id="symbol" xmlns="http://www.w3.org/2000/svg" viewBox="-104 -104 208 250" fill="none" stroke="currentColor">
+<g stroke-width="6" stroke-linejoin="round"><path transform="rotate(0)" d="M-13 -48V-80A15 15 0 1 1 13 -80V-48"/><path transform="rotate(90)" d="M-13 -48V-80A15 15 0 1 1 13 -80V-48"/><path transform="rotate(180)" d="M-13 -48V-120A15 15 0 1 1 13 -120V-48"/><path transform="rotate(270)" d="M-13 -48V-80A15 15 0 1 1 13 -80V-48"/></g>
+<g stroke-width="5"><path transform="rotate(0)" d="M-15 -20.6A18 18 0 1 1 15 -20.6"/><path transform="rotate(72)" d="M-15 -20.6A18 18 0 1 1 15 -20.6"/><path transform="rotate(144)" d="M-15 -20.6A18 18 0 1 1 15 -20.6"/><path transform="rotate(216)" d="M-15 -20.6A18 18 0 1 1 15 -20.6"/><path transform="rotate(288)" d="M-15 -20.6A18 18 0 1 1 15 -20.6"/><circle r="17"/><circle r="5" fill="currentColor" stroke="none"/></g>
+</svg>
