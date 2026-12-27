@@ -4,39 +4,48 @@ import '@fontsource/im-fell-english/400-italic.css';
 import '@fontsource-variable/alegreya/wght.css';
 import '@fontsource-variable/alegreya/wght-italic.css';
 import '../styles/site.css';
-const { title, description } = Astro.props;
-const nav = [['/search/', 'Search'], ['/sources/', 'Sources']];
+import { href, languages, ui } from '../lib/i18n.mjs';
+interface Props { lang: string; title?: string; description: string; translated?: boolean }
+const { lang, title, description, translated = true } = Astro.props;
+const t = ui(lang);
+const nav = [['/search/', t.search], ['/sources/', t.sources]];
+// The same page without its language prefix.
+const page = lang === 'en' ? Astro.url.pathname : Astro.url.pathname.slice(lang.length + 1);
+const absolute = (l: string) => new URL(href(l, page), Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} | Symbol Encyclopedia` : 'Symbol Encyclopedia'}</title>
+    <title>{title ? `${title} | ${t.site}` : t.site}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(translated ? lang : 'en')} />
+    {translated && Object.keys(languages).map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site-head">
-      <a class="site-name" href="/">Symbol Encyclopedia</a>
-      <nav aria-label="Main">
-        {nav.map(([href, text]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{text}</a>)}
-        <button type="button" id="theme">Change theme</button>
+      <a class="site-name" href={href(lang, '/')}>{t.site}</a>
+      <nav aria-label={t.nav}>
+        {nav.map(([path, text]) => <a href={href(lang, path)} aria-current={page === path ? 'page' : undefined}>{text}</a>)}
+        {Object.entries(languages).filter(([l]) => l !== lang).map(([l, name]) => <a href={href(l, page)} lang={l} hreflang={l}>{name}</a>)}
+        <button type="button" id="theme" data-light={t.toLight} data-dark={t.toDark}>{t.toLight}</button>
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-foot">
-      <p>Every symbol lists its sources and the license of its drawing. <a href="/sources/">See them all</a>.</p>
+      <p>{t.foot} <a href={href(lang, '/sources/')}>{t.footLink}</a>.</p>
     </footer>
     <script>
       const root = document.documentElement;
       const button = document.getElementById('theme')!;
       const current = () => root.dataset.theme ?? 'dark';
-      const label = () => (button.textContent = current() === 'dark' ? 'Light theme' : 'Dark theme');
+      const label = () => (button.textContent = (current() === 'dark' ? button.dataset.light : button.dataset.dark)!);
       label();
       button.addEventListener('click', () => {
         root.dataset.theme = current() === 'dark' ? 'light' : 'dark';

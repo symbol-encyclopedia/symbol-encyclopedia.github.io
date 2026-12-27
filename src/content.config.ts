@@ -31,4 +31,19 @@ const symbols = defineCollection({
   }),
 });
 
-export const collections = { symbols };
+// Romanian texts, one file per symbol. A symbol without a file is shown in English.
+const ro = defineCollection({
+  loader: glob({ pattern: '*.md', base: './content/ro' }),
+  schema: z.object({
+    aliases: z.array(z.string()).optional(),
+    meaning: z.string(),
+    summary: z.string(),
+    caution: z.string().optional(),
+    // Values only, in the order of the English file.
+    details: z.array(z.string()).optional(),
+    // Target symbol -> note.
+    notes: z.record(z.string(), z.string()).optional(),
+  }),
+});
+
+export const collections = { symbols, ro };

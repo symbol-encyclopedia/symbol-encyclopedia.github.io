@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SymbolGrid from '../../../components/SymbolGrid.astro';
+import { bySequence, categories } from '../../../lib/categories.mjs';
+import { categoryIn, langPaths } from '../../../lib/i18n.mjs';
+import { symbolsIn } from '../../../lib/symbols.mjs';
+export async function getStaticPaths() {
+  const pages = langPaths().map(async ({ params: { lang } }) => {
+    const all = (await symbolsIn(lang ?? 'en')).toSorted(bySequence);
+    return Object.keys(categories)
+      .map((category) => ({ params: { lang, category }, props: { symbols: all.filter((s) => s.data.category === category) } }))
+      .filter((p) => p.props.symbols.length);
+  });
+  return (await Promise.all(pages)).flat();
+}
+const { symbols } = Astro.props;
+const { lang = 'en', category } = Astro.params;
+const c = categoryIn(lang, category);
+---
+<Base lang={lang} title={c.name} description={c.blurb}>
+  <div class="intro">
+    <h1>{c.name}</h1>
+    <p>{c.blurb}</p>
+  </div>
+  <SymbolGrid symbols={symbols} lang={lang} />
+</Base>

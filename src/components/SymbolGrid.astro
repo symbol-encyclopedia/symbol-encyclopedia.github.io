@@ -1,11 +1,12 @@
 ---
 import Glyph from './Glyph.astro';
-const { symbols } = Astro.props;
+import { href } from '../lib/i18n.mjs';
+const { symbols, lang } = Astro.props;
 ---
 <ul class="grid">
   {symbols.map((s) => (
     <li>
-      <a href={`/symbols/${s.id}/`}>
+      <a href={href(lang, `/symbols/${s.id}/`)}>
         <Glyph slug={s.id} />
         <span class="grid-name">{s.data.name}</span>
       </a>

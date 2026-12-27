@@ -124,3 +124,8 @@ mark { background: none; color: var(--accent); }
 .meaning { margin: 1.5rem 0; padding: .1rem 0 .1rem 1.1rem; border-left: 3px solid var(--accent); }
 .meaning h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
 .meaning p { margin: 0; font-size: 1.15rem; }
+
+/* IM Fell English has no ă, ș or ț. */
+:root:lang(ro) { --display: 'Alegreya Variable', Georgia, serif; }
+.missing:lang(ro)::after { content: 'Desenul nu este disponibil acum'; }
+.untranslated { margin: 1rem 0 0; color: var(--quiet); font-style: italic; }

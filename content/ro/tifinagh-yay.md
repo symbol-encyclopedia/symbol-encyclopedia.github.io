@@ -1,0 +1,19 @@
+---
+aliases: ["Yay"]
+meaning: "Sunetul y."
+summary: "Un zigzag deschis în jos."
+notes:
+  tifinagh-yazz: "Următoarea literă din șir."
+---
+
+## Aspect
+
+Un zigzag deschis în jos.
+
+## Istorie documentată
+
+Apare în cuvântul *ayyur*, „lună”.
+
+## Poveste și folosire
+
+Tifinagh este scrierea popoarelor amazighe, sau berbere, din Africa de Nord. Tuaregii din Sahara au ținut-o vie, pe stânci, pe bijuterii și în mesaje scurte. Coboară din vechea scriere libiană a Antichității. În 2003 Marocul a adoptat pentru școli o formă modernă, cea arătată aici.

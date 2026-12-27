@@ -62,3 +62,37 @@ export function validate(symbols, svgs) {
   for (const slug of svgs.keys()) if (!slugs.has(slug)) errors.push(`${slug}: SVG has no symbol page`);
   return errors;
 }
+
+const romanianSections = ['Aspect', 'Istorie documentată'];
+
+/**
+ * Checks translated texts against the English symbols.
+ * @param translations [{ slug, data, body }]
+ * @param symbols the same shape, in English
+ */
+export function validateTranslations(translations, symbols) {
+  const errors = [];
+  const originals = new Map(symbols.map((s) => [s.slug, s]));
+  const sections = (body) => body.match(/^## /gm)?.length ?? 0;
+
+  for (const { slug, data, body } of translations) {
+    const fail = (msg) => errors.push(`ro/${slug}: ${msg}`);
+    const original = originals.get(slug);
+    if (!original) {
+      fail('has no English symbol');
+      continue;
+    }
+    for (const key of ['meaning', 'summary']) if (!data[key]?.trim()) fail(`missing "${key}"`);
+    for (const section of romanianSections) {
+      if (!new RegExp(`^## ${section}\\s*$`, 'm').test(body)) fail(`missing section "${section}"`);
+    }
+    if (sections(body) !== sections(original.body)) fail('has a different number of sections than the English text');
+    if (Boolean(original.data.caution) !== Boolean(data.caution)) fail('"caution" must be translated too');
+    if ((data.details?.length ?? 0) !== (original.data.details?.length ?? 0)) fail('needs one detail for each English detail');
+    const targets = (original.data.relations ?? []).map((r) => r.target);
+    for (const t of targets) if (!data.notes?.[t]) fail(`missing note for "${t}"`);
+    for (const t of Object.keys(data.notes ?? {})) if (!targets.includes(t)) fail(`note for unknown link "${t}"`);
+    if (/[şţŞŢ]/.test(JSON.stringify(data) + body)) fail('uses ş or ţ with a cedilla, write ș and ț');
+  }
+  return errors;
+}

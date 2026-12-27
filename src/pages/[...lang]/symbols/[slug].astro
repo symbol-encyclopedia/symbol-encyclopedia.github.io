@@ -1,0 +1,76 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Glyph from '../../../components/Glyph.astro';
+import { artwork } from '../../../lib/artwork.mjs';
+import { categoryIn, href, labelIn, langPaths, ui } from '../../../lib/i18n.mjs';
+import { linksFor } from '../../../lib/relations.mjs';
+import { symbolsIn } from '../../../lib/symbols.mjs';
+export async function getStaticPaths() {
+  const pages = langPaths().map(async ({ params: { lang } }) => {
+    const all = await symbolsIn(lang ?? 'en');
+    const graph = all.map((s) => ({ slug: s.id, relations: s.data.relations }));
+    const names = Object.fromEntries(all.map((s) => [s.id, s.data.name]));
+    return all.map((symbol) => ({ params: { lang, slug: symbol.id }, props: { symbol, names, links: linksFor(symbol.id, graph) } }));
+  });
+  return (await Promise.all(pages)).flat();
+}
+const { symbol, names, links } = Astro.props;
+const { lang = 'en' } = Astro.params;
+const t = ui(lang);
+const d = symbol.data;
+const { translated } = symbol;
+const { Content } = await render((await getEntry(lang !== 'en' && translated ? lang : 'symbols', symbol.id))!);
+const art = artwork(symbol.id, d.svg);
+const isUrl = d.svg.origin.startsWith('http');
+// Marks English text on a page in another language, for screen readers and browsers.
+const textLang = translated ? undefined : 'en';
+---
+<Base lang={lang} title={d.name} description={d.summary} translated={translated}>
+  <article class="entry" data-pagefind-body>
+    <figure class="plate">
+      <Glyph slug={symbol.id} label={`${t.picture}: ${d.name}`} />
+      <figcaption data-pagefind-ignore>
+        {isUrl ? <a href={d.svg.origin}>{t.drawing}</a> : t.drawing} {t.by} {d.svg.author}.{' '}
+        {d.svg.licenseUrl ? <a href={d.svg.licenseUrl}>{d.svg.license}</a> : d.svg.license}.{' '}
+        {art.local || art.color ? d.svg.changes : t.fromCommons}{' '}
+        <a href={art.url} download>{art.color ? t.openPicture : t.download}</a>
+      </figcaption>
+    </figure>
+    <div class="text">
+      <p class="crumb"><a href={href(lang, `/categories/${d.category}/`)}>{categoryIn(lang, d.category).name}</a></p>
+      <h1>{d.name}</h1>
+      {!translated && <p class="untranslated" data-pagefind-ignore>{t.untranslated}</p>}
+      <p class="summary" lang={textLang}>{d.summary}</p>
+      <div class="meaning"><h2>{t.meaning}</h2><p lang={textLang}>{d.meaning}</p></div>
+      <dl class="facts">
+        {d.aliases.length > 0 && <div><dt>{t.aliases}</dt>{" "}<dd lang={textLang}>{d.aliases.join(', ')}</dd></div>}
+        <div><dt>{t.tradition}</dt>{" "}<dd>{d.tradition}</dd></div>
+        <div><dt>{t.era}</dt>{" "}<dd>{d.era}</dd></div>
+        {d.details.map((x) => <div><dt>{x.label}</dt>{" "}<dd lang={textLang}>{x.value}</dd></div>)}
+      </dl>
+      {d.caution && <aside class="caution"><h2>{t.caution}</h2><p lang={textLang}>{d.caution}</p></aside>}
+      <div class="body" lang={textLang}><Content /></div>
+      {links.length > 0 && (
+        <section class="links" data-pagefind-ignore>
+          <h2>{t.linked}</h2>
+          <ul>
+            {links.map((l) => (
+              <li>
+                <a href={href(lang, `/symbols/${l.slug}/`)}><Glyph slug={l.slug} /></a>
+                <div>
+                  <p><span class="rel">{labelIn(lang, l.label)}</span> <a href={href(lang, `/symbols/${l.slug}/`)}>{names[l.slug]}</a></p>
+                  <p class="note">{l.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section data-pagefind-ignore>
+        <h2>{t.sources}</h2>
+        <ul class="sources">{d.sources.map((s) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+      </section>
+    </div>
+  </article>
+</Base>

@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
-import { validate } from '../src/lib/validate.mjs';
+import { validate, validateTranslations } from '../src/lib/validate.mjs';
 import { commonsFile } from '../src/lib/artwork.mjs';
-import { linksFor } from '../src/lib/relations.mjs';
+import { linksFor, relationTypes } from '../src/lib/relations.mjs';
+import { categories } from '../src/lib/categories.mjs';
+import { categoryIn, labelIn, localize, ui } from '../src/lib/i18n.mjs';
+import { names } from '../src/lib/ro/names.mjs';
 
 const body = '## Appearance\n\n## Documented history\n\n## Later interpretations\n';
 const svg = '<svg id="symbol" viewBox="0 0 1 1"></svg>';
@@ -63,4 +66,38 @@ test('local drawings use no undeclared XML prefix', async () => {
     const used = [...svg.matchAll(/[\s<](?!xmlns:|xml:)([\w-]+):[\w-]+(?==["']|[\s>/])/g)].map((m) => m[1]);
     for (const prefix of new Set(used)) assert.ok(svg.includes(`xmlns:${prefix}=`), `${file}: ${prefix}:`);
   }
+});
+
+test('Romanian covers every category, link type and interface text', () => {
+  for (const key of Object.keys(categories)) assert.ok(categoryIn('ro', key)?.name && categoryIn('ro', key).blurb, key);
+  for (const { label, inverse } of Object.values(relationTypes)) for (const l of [label, inverse]) assert.notEqual(labelIn('ro', l), l);
+  for (const key of Object.keys(ui('en'))) assert.ok(ui('ro')[key], key);
+});
+test('Romanian names belong to real symbols', async () => {
+  const slugs = new Set((await readdir(new URL('../content/symbols/', import.meta.url))).map((f) => f.slice(0, -3)));
+  for (const slug of Object.keys(names)) assert.ok(slugs.has(slug), slug);
+});
+test('Romanian numbers take "de" from twenty on', () => {
+  assert.match(ui('ro').homeIntro(19), /^19 simboluri/);
+  assert.match(ui('ro').homeIntro(20), /^20 de simboluri/);
+  assert.match(ui('ro').homeIntro(2554), /^2\.554 de simboluri/);
+});
+test('an untranslated article keeps its English text', () => {
+  const symbol = { id: 'x', data: { ...make('x').data, aliases: [], details: [], relations: [{ type: 'part-of', target: 'other', note: 'n' }] } };
+  const plain = localize(symbol, 'ro');
+  assert.equal(plain.translated, false);
+  assert.equal(plain.data.meaning, 'm');
+  const full = localize(symbol, 'ro', { meaning: 'ro', summary: 'ro', notes: { other: 'notă' } });
+  assert.equal(full.data.meaning, 'ro');
+  assert.equal(full.data.relations[0].note, 'notă');
+});
+test('translations must match the English article', () => {
+  const symbols = [make('a', { caution: 'c', relations: [{ type: 'part-of', target: 'b', note: 'n' }] })];
+  const text = '## Aspect\n\n## Istorie documentată\n\n## Interpretări ulterioare\n';
+  const problems = (data, body = text) => validateTranslations([{ slug: 'a', data, body }], symbols).join('\n');
+  const good = { meaning: 'm', summary: 's', caution: 'c', notes: { b: 'n' } };
+  assert.equal(problems(good), '');
+  assert.match(problems({ ...good, caution: undefined }), /caution/);
+  assert.match(problems({ ...good, notes: {} }), /missing note for "b"/);
+  assert.match(problems(good, '## Aspect\n'), /missing section/);
 });

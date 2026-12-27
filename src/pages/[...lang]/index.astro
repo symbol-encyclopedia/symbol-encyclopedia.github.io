@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import SymbolGrid from '../../components/SymbolGrid.astro';
+import { bySequence, categories } from '../../lib/categories.mjs';
+import { categoryIn, href, langPaths, ui } from '../../lib/i18n.mjs';
+import { symbolsIn } from '../../lib/symbols.mjs';
+export const getStaticPaths = langPaths;
+const { lang = 'en' } = Astro.params;
+const t = ui(lang);
+const all = (await symbolsIn(lang)).toSorted(bySequence);
+const groups = Object.keys(categories)
+  .map((key) => ({ key, ...categoryIn(lang, key), symbols: all.filter((s) => s.data.category === key) }))
+  .filter((g) => g.symbols.length);
+---
+<Base lang={lang} description={t.siteDescription}>
+  <div class="intro">
+    <h1>{t.homeTitle}</h1>
+    <p>{t.homeIntro(all.length)}</p>
+  </div>
+  {groups.map((g) => (
+    <section class="group" aria-labelledby={g.key}>
+      <div class="group-head">
+        <h2 id={g.key}><a href={href(lang, `/categories/${g.key}/`)}>{g.name}</a></h2>
+        <p>{g.blurb}</p>
+        {g.symbols.length > 5 && <p><a href={href(lang, `/categories/${g.key}/`)}>{t.seeAll(g.symbols.length)}</a></p>}
+      </div>
+      <SymbolGrid symbols={g.symbols.slice(0, 5)} lang={lang} />
+    </section>
+  ))}
+</Base>

@@ -26,6 +26,7 @@ const searchInDev = {
 };
 
 export default defineConfig({
+  site: 'https://symbol-encyclopedia.github.io',
   output: 'static',
   trailingSlash: 'always',
   integrations: [searchInDev],
